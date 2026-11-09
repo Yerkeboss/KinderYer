@@ -1,3 +1,7 @@
 .blog-page header {
     background-image: linear-gradient(rgba(5, 10, 35, 0.75), rgba(5, 10, 35, 0.75)), url(../../utils/images/kiz.jpg);
 }
+
+.blog-page .blog-header-img {
+    object-position: center;
+}
