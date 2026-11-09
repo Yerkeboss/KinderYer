@@ -74,6 +74,42 @@ function Blog() {
             title: `${t('blog9-title')}`,
             description: `${t('blog9-descr')}`
         },
+        {
+            id: 10,
+            img: ['/1.JPG'],
+            title: `${t('blog10-title')}`,
+            description: `${t('blog10-descr')}`
+        },
+        {
+            id: 11,
+            img: ['/2.JPG'],
+            title: `${t('blog11-title')}`,
+            description: `${t('blog11-descr')}`
+        },
+        {
+            id: 12,
+            img: ['/3.JPG'],
+            title: `${t('blog12-title')}`,
+            description: `${t('blog12-descr')}`
+        },
+        {
+            id: 13,
+            img: ['/4.JPG'],
+            title: `${t('blog13-title')}`,
+            description: `${t('blog13-descr')}`
+        },
+        {
+            id: 14,
+            img: ['/5.JPG'],
+            title: `${t('blog14-title')}`,
+            description: `${t('blog14-descr')}`
+        },
+        {
+            id: 15,
+            img: ['/6.JPG'],
+            title: `${t('blog15-title')}`,
+            description: `${t('blog15-descr')}`
+        },
     ];
     return (
         <div className='blog-page'>
