@@ -117,7 +117,7 @@ function Blog() {
                                         <Card.Img className="blog-header-img" variant="top" src={blog.img} alt={blog.title} />
                                         <Card.Body className='p-md-5'>
                                             <Card.Title style={{ fontWeight: 'bolder' }}>{blog.title}</Card.Title>
-                                            <Card.Text style={{ textAlign: 'justify' }}>{blog.description}</Card.Text>
+                                            <Card.Text>{blog.description}</Card.Text>
                                         </Card.Body>
                                     </Card>
                                 </Link>
