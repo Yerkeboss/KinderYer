@@ -93,12 +93,6 @@ function Blog() {
             description: `${t('blog13-descr')}`
         },
         {
-            id: 14,
-            img: ['/5.JPG'],
-            title: `${t('blog14-title')}`,
-            description: `${t('blog14-descr')}`
-        },
-        {
             id: 15,
             img: ['/6.JPG'],
             title: `${t('blog15-title')}`,
