@@ -100,6 +100,11 @@
     "attestation-doc5-descr":"Order approving the composition of the teachers' creative group, 09/08/2025",
     "attestation-view-btn":"View",
     "attestation-download-btn":"Download",
-    "attestation-link-btn":"View attestation documents"
+    "attestation-link-btn":"View attestation documents",
+    "consultation":"Consultation Point",
+    "consultation-meta-description":"Documents and activities of the consultation point at Ersan-Zhanai kindergarten.",
+    "consultation-documents":"Documents",
+    "consultation-activities":"Activities",
+    "consultation-download":"Download"
   }
   

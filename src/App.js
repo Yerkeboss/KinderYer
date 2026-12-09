@@ -9,6 +9,7 @@ import About from './pages/About/About';
 import Attestation from './pages/Attestation/Attestation';
 import Blog from './pages/Blog/Blog';
 import Contact from './pages/Contact/Contact';
+import Consultation from './pages/Consultation/Consultation';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n'; // Import i18next configuration
 import React, { useState, useEffect } from 'react';
@@ -21,6 +22,7 @@ const navLinks = [
   { to: '/attestation', key: 'attestation' },
   { to: '/blog', key: 'blog' },
   { to: '/contact', key: 'contact' },
+  { to: '/consultation', key: 'consultation' },
 ];
 
 function App() {
@@ -105,6 +107,7 @@ function App() {
         <Route path='/attestation' element={<Attestation />} />
         <Route path='/blog' element={<Blog />} />
         <Route path='/contact' element={<Contact />} />
+        <Route path='/consultation' element={<Consultation />} />
       </Routes>
 
       <footer>
@@ -152,6 +155,9 @@ function App() {
                     </Link>
                     <Link to="/contact" className='text-decoration-none text-danger'>
                       <li className='text-uppercase fw-semibold'>{t('contact')}</li>
+                    </Link>
+                    <Link to="/consultation" className='text-decoration-none text-danger'>
+                      <li className='text-uppercase fw-semibold'>{t('consultation')}</li>
                     </Link>
                   </ul>
                 </div>
