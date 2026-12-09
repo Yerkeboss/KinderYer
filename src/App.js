@@ -21,7 +21,6 @@ const navLinks = [
   { to: '/about', key: 'about' },
   { to: '/attestation', key: 'attestation' },
   { to: '/blog', key: 'blog' },
-  { to: '/contact', key: 'contact' },
   { to: '/consultation', key: 'consultation' },
 ];
 
