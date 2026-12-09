@@ -1,6 +1,6 @@
 {
     "home": "Басты бет",
-    "courses": "Ата-аналар үшін",
+    "courses": "Ата-аналарға",
     "about": "Біз туралы",
     "blog": "Галерея",
     "contact": "Байланыстар",
@@ -101,7 +101,7 @@
     "attestation-view-btn":"Қарау",
     "attestation-download-btn":"Жүктеп алу",
     "attestation-link-btn":"Аттестация құжаттарын қарау",
-    "consultation":"Консультативтік пункт",
+    "consultation":"Кеңес пункті",
     "consultation-meta-description":"«Ерсән-Жәнай» бөбекжай-бақшасының консультативтік пунктінің құжаттары мен іс-шаралары.",
     "consultation-documents":"Құжаттар",
     "consultation-activities":"Іс-шаралар",

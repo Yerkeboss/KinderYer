@@ -11,8 +11,11 @@ header h1 {
 }
 
 .navbar .nav-link {
-  font-size: 14px;
+  font-size: 13px;
   color: #ffffff;
+  white-space: nowrap;
+  padding-left: 0.45rem !important;
+  padding-right: 0.45rem !important;
 }
 
 .navbar {
@@ -120,6 +123,9 @@ background-color:red !important;
 
   .navbar .nav-link {
     color: #212529;
+    white-space: normal;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
   }
 }
 
