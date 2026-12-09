@@ -78,6 +78,7 @@ function Consultation() {
                         {t('consultation-intro-title')}
                     </h2>
                     <p className="consultation-intro-text">{t('consultation-intro-p1')}</p>
+                    <p className="consultation-intro-text">{t('consultation-intro-p2')}</p>
 
                     <div className="row g-4 mt-2">
                         {/* Goals */}

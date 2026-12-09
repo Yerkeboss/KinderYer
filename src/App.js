@@ -3,6 +3,9 @@ import { Link, Routes, Route, useLocation } from 'react-router-dom';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
+import Dropdown from 'react-bootstrap/Dropdown';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 import Home from './pages/Home/Home';
 import Courses from './pages/Courses/Courses';
 import About from './pages/About/About';
@@ -21,6 +24,7 @@ const navLinks = [
   { to: '/about', key: 'about' },
   { to: '/attestation', key: 'attestation' },
   { to: '/blog', key: 'blog' },
+  { to: '/contact', key: 'contact' },
   { to: '/consultation', key: 'consultation' },
 ];
 
@@ -73,9 +77,29 @@ function App() {
               </span>
             </Link>
           </Navbar.Brand>
+          {/* Mobile-only: language dropdown between brand and toggle */}
+          <Dropdown className="ms-auto me-2 lang-dropdown d-lg-none">
+            <Dropdown.Toggle as="button" className="lang-toggle" id="lang-toggle-mobile">
+              <FontAwesomeIcon icon={faGlobe} className="me-1" />
+              {language.toUpperCase()}
+            </Dropdown.Toggle>
+            <Dropdown.Menu align="end" className="lang-menu">
+              <Dropdown.Item onClick={() => changeLanguage('kz')} active={language === 'kz'}>
+                <span className="lang-flag">🇰🇿</span> Қазақша
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => changeLanguage('ru')} active={language === 'ru'}>
+                <span className="lang-flag">🇷🇺</span> Русский
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => changeLanguage('en')} active={language === 'en'}>
+                <span className="lang-flag">🇬🇧</span> English
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
+
           <Navbar.Toggle aria-controls='basic-navbar-nav' className='bg-light' />
+
           <Navbar.Collapse id='basic-navbar-nav'>
-            <Nav className='me-auto justify-content-end w-100'>
+            <Nav className='me-auto'>
               {navLinks.map((link) => (
                 <Nav.Link
                   key={link.to}
@@ -89,12 +113,24 @@ function App() {
                 </Nav.Link>
               ))}
             </Nav>
-            {/* Language Buttons */}
-            <div style = {{display:'flex', justifyContent:'space-between', marginTop:'2rem', marginBottom:'1rem', marginRight:'1rem'}}>
-              <button style = {{marginLeft:'1rem'}} onClick={() => changeLanguage('kz')} className={language === 'kz' ? 'btn btn-primary' : 'btn btn-outline-primary'}>KZ</button>
-              <button style = {{marginLeft:'1rem'}} onClick={() => changeLanguage('ru')} className={language === 'ru' ? 'btn btn-primary' : 'btn btn-outline-primary'}>RU</button>
-              <button style = {{marginLeft:'1rem'}} onClick={() => changeLanguage('en')} className={language === 'en' ? 'btn btn-primary' : 'btn btn-outline-primary'}>EN</button>
-            </div>
+            {/* Desktop-only: language dropdown at the right end of the nav */}
+            <Dropdown className="lang-dropdown d-none d-lg-flex align-self-center ms-2">
+              <Dropdown.Toggle as="button" className="lang-toggle" id="lang-toggle-desktop">
+                <FontAwesomeIcon icon={faGlobe} className="me-1" />
+                {language.toUpperCase()}
+              </Dropdown.Toggle>
+              <Dropdown.Menu align="end" className="lang-menu">
+                <Dropdown.Item onClick={() => changeLanguage('kz')} active={language === 'kz'}>
+                  <span className="lang-flag">🇰🇿</span> Қазақша
+                </Dropdown.Item>
+                <Dropdown.Item onClick={() => changeLanguage('ru')} active={language === 'ru'}>
+                  <span className="lang-flag">🇷🇺</span> Русский
+                </Dropdown.Item>
+                <Dropdown.Item onClick={() => changeLanguage('en')} active={language === 'en'}>
+                  <span className="lang-flag">🇬🇧</span> English
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
           </Navbar.Collapse>
         </Container>
       </Navbar>

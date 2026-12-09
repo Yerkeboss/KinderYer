@@ -14,9 +14,8 @@
 .consultation-intro-text {
     font-size: 1.05rem;
     color: #444;
-    line-height: 1.75;
-    text-align: justify;
-    max-width: 900px;
+    line-height: 1.8;
+    text-align: left;
 }
 
 /* Info cards (goals / specialists / schedule) */
@@ -252,6 +251,25 @@
     line-height: 1;
 }
 
+@media (max-width: 768px) {
+    .consultation-section-title {
+        font-size: 1.35rem;
+    }
+
+    .consultation-page header h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .schedule-day {
+        min-width: 70px;
+        font-size: 0.8rem;
+    }
+
+    .consultation-schedule-table {
+        font-size: 0.8rem;
+    }
+}
+
 @media (max-width: 576px) {
     .consultation-photo-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -261,7 +279,15 @@
         padding: 1.25rem;
     }
 
-    .schedule-day {
-        min-width: 70px;
+    .consultation-section-title {
+        font-size: 1.2rem;
+    }
+
+    .consultation-page header h1 {
+        font-size: 1.3rem !important;
+    }
+
+    .consultation-info-card {
+        padding: 1.1rem;
     }
 }
