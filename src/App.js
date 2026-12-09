@@ -77,26 +77,7 @@ function App() {
               </span>
             </Link>
           </Navbar.Brand>
-          {/* Mobile-only: language dropdown between brand and toggle */}
-          <Dropdown className="ms-auto me-2 lang-dropdown d-lg-none">
-            <Dropdown.Toggle as="button" className="lang-toggle" id="lang-toggle-mobile">
-              <FontAwesomeIcon icon={faGlobe} className="me-1" />
-              {language.toUpperCase()}
-            </Dropdown.Toggle>
-            <Dropdown.Menu align="end" className="lang-menu">
-              <Dropdown.Item onClick={() => changeLanguage('kz')} active={language === 'kz'}>
-                <span className="lang-flag">🇰🇿</span> Қазақша
-              </Dropdown.Item>
-              <Dropdown.Item onClick={() => changeLanguage('ru')} active={language === 'ru'}>
-                <span className="lang-flag">🇷🇺</span> Русский
-              </Dropdown.Item>
-              <Dropdown.Item onClick={() => changeLanguage('en')} active={language === 'en'}>
-                <span className="lang-flag">🇬🇧</span> English
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          </Dropdown>
-
-          <Navbar.Toggle aria-controls='basic-navbar-nav' className='bg-light' />
+          <Navbar.Toggle aria-controls='basic-navbar-nav' className='bg-light ms-auto' />
 
           <Navbar.Collapse id='basic-navbar-nav'>
             <Nav className='me-auto'>
@@ -113,9 +94,15 @@ function App() {
                 </Nav.Link>
               ))}
             </Nav>
-            {/* Desktop-only: language dropdown at the right end of the nav */}
+            {/* Mobile: inline language buttons */}
+            <div className="d-flex d-lg-none lang-inline mt-2 pb-1">
+              <button onClick={() => { changeLanguage('kz'); setNavExpanded(false); }} className={`lang-inline-btn${language === 'kz' ? ' active' : ''}`}>🇰🇿 KZ</button>
+              <button onClick={() => { changeLanguage('ru'); setNavExpanded(false); }} className={`lang-inline-btn${language === 'ru' ? ' active' : ''}`}>🇷🇺 RU</button>
+              <button onClick={() => { changeLanguage('en'); setNavExpanded(false); }} className={`lang-inline-btn${language === 'en' ? ' active' : ''}`}>🇬🇧 EN</button>
+            </div>
+            {/* Desktop: language dropdown */}
             <Dropdown className="lang-dropdown d-none d-lg-flex align-self-center ms-2">
-              <Dropdown.Toggle as="button" className="lang-toggle" id="lang-toggle-desktop">
+              <Dropdown.Toggle as="button" className="lang-toggle" id="lang-toggle">
                 <FontAwesomeIcon icon={faGlobe} className="me-1" />
                 {language.toUpperCase()}
               </Dropdown.Toggle>
