@@ -5,12 +5,16 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFilePdf, faEye, faDownload, faImage } from '@fortawesome/free-solid-svg-icons';
 import useSEO from '../../hooks/useSEO';
 import docOrder2 from './doc.jpeg';
+import PdfBuyryk from './Buyryk.pdf';
+import PdfKhattama from './Khattama.pdf';
+import PdfIsShara from './Is-shara.pdf';
+import PdfBahalau from './Bahalau.pdf';
 
 const pdfDocuments = [
-    { id: 1, file: '/Бұйрық.pdf', titleKey: 'attestation-doc1-title', descrKey: 'attestation-doc1-descr' },
-    { id: 2, file: '/Хаттама.pdf', titleKey: 'attestation-doc2-title', descrKey: 'attestation-doc2-descr' },
-    { id: 3, file: '/Іс-шара жоспары.pdf', titleKey: 'attestation-doc3-title', descrKey: 'attestation-doc3-descr' },
-    { id: 4, file: '/Ерсән_Жәнай_өзін-өзі_бағалау.pdf', titleKey: 'attestation-doc4-title', descrKey: 'attestation-doc4-descr' },
+    { id: 1, file: PdfBuyryk, titleKey: 'attestation-doc1-title', descrKey: 'attestation-doc1-descr' },
+    { id: 2, file: PdfKhattama, titleKey: 'attestation-doc2-title', descrKey: 'attestation-doc2-descr' },
+    { id: 3, file: PdfIsShara, titleKey: 'attestation-doc3-title', descrKey: 'attestation-doc3-descr' },
+    { id: 4, file: PdfBahalau, titleKey: 'attestation-doc4-title', descrKey: 'attestation-doc4-descr' },
 ];
 
 function Attestation() {
@@ -44,10 +48,10 @@ function Attestation() {
                                     <h3>{t(doc.titleKey)}</h3>
                                     <p>{t(doc.descrKey)}</p>
                                     <div className='attestation-doc-actions'>
-                                        <a href={encodeURI(doc.file)} target='_blank' rel='noreferrer' className='btn btn-danger btn-sm'>
+                                        <a href={doc.file} target='_blank' rel='noreferrer' className='btn btn-danger btn-sm'>
                                             <FontAwesomeIcon icon={faEye} className='me-2' />{t('attestation-view-btn')}
                                         </a>
-                                        <a href={encodeURI(doc.file)} download className='btn btn-outline-danger btn-sm'>
+                                        <a href={doc.file} download className='btn btn-outline-danger btn-sm'>
                                             <FontAwesomeIcon icon={faDownload} className='me-2' />{t('attestation-download-btn')}
                                         </a>
                                     </div>

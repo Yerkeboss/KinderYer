@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './Consultation.css';
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDownload, faFilePdf } from '@fortawesome/free-solid-svg-icons';
+import { faDownload, faFilePdf, faCheckCircle, faUsers, faCalendarAlt, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import useSEO from '../../hooks/useSEO';
 
 // PDF previews
@@ -44,47 +44,17 @@ import Act5_3 from './act5_3.jpg';
 import Act5_4 from './act5_4.jpg';
 
 const documents = [
-    { id: 1, preview: Pdf1Preview, file: Pdf1 },
-    { id: 2, preview: Pdf2Preview, file: Pdf2 },
-    { id: 3, preview: Pdf3Preview, file: Pdf3 },
+    { id: 1, preview: Pdf1Preview, file: Pdf1, titleKey: 'consult-doc1-title' },
+    { id: 2, preview: Pdf2Preview, file: Pdf2, titleKey: 'consult-doc2-title' },
+    { id: 3, preview: Pdf3Preview, file: Pdf3, titleKey: 'consult-doc3-title' },
 ];
 
 const activities = [
-    {
-        id: 1,
-        date: '02.10.2026',
-        title: 'Жеке жұмыс',
-        description: '«Қуыршақтың киімінің түстері» — балалармен жеке жұмыс барысында саусақ жаттығулары және түстермен танысу.',
-        photos: [Act1_1],
-    },
-    {
-        id: 2,
-        date: '14.10.2026',
-        title: 'Фигуралардың жұбын табу',
-        description: '«Пішіндерді дұрыс орналастыр, ата, түстерін ажырат» — геометриялық пішіндердің жұбын тауып, дұрыс орналастыру.',
-        photos: [Act2_1, Act2_2, Act2_3, Act2_4],
-    },
-    {
-        id: 3,
-        date: '28.10.2026',
-        title: 'Түстерді ажырату',
-        description: '«Қуыршақтың киімінің түстері» — суреттер арқылы түстерді тану және ажырату.',
-        photos: [Act3_1, Act3_2, Act3_3, Act3_4],
-    },
-    {
-        id: 4,
-        date: '04.11.2026',
-        title: 'Құрастыру жұмыстары',
-        description: '«Сурет бойынша дұрыс орналастыр, пішіндерді, олардың түстерін ата» — үлгі бойынша пішіндерді таяқшаларға кигізіп құрастыру.',
-        photos: [Act4_1, Act4_2, Act4_3, Act4_4, Act4_5],
-    },
-    {
-        id: 5,
-        date: '19.11.2026',
-        title: 'Топтық жұмыс',
-        description: 'балалармен топтық жұмыс — бірлескен ойындар мен қозғалыс жаттығулары.',
-        photos: [Act5_1, Act5_2, Act5_3, Act5_4],
-    },
+    { id: 1, date: '02.10.2026', titleKey: 'consult-act1-title', descKey: 'consult-act1-desc', photos: [Act1_1] },
+    { id: 2, date: '14.10.2026', titleKey: 'consult-act2-title', descKey: 'consult-act2-desc', photos: [Act2_1, Act2_2, Act2_3, Act2_4] },
+    { id: 3, date: '28.10.2026', titleKey: 'consult-act3-title', descKey: 'consult-act3-desc', photos: [Act3_1, Act3_2, Act3_3, Act3_4] },
+    { id: 4, date: '04.11.2026', titleKey: 'consult-act4-title', descKey: 'consult-act4-desc', photos: [Act4_1, Act4_2, Act4_3, Act4_4, Act4_5] },
+    { id: 5, date: '19.11.2026', titleKey: 'consult-act5-title', descKey: 'consult-act5-desc', photos: [Act5_1, Act5_2, Act5_3, Act5_4] },
 ];
 
 function Consultation() {
@@ -100,31 +70,101 @@ function Consultation() {
                 </div>
             </header>
 
-            {/* Documents section */}
+            {/* Intro section */}
             <div className="bg-body-tertiary py-5">
+                <div className="container">
+                    <h2 className="consultation-section-title mb-3">
+                        <FontAwesomeIcon icon={faInfoCircle} className="me-2 text-danger" />
+                        {t('consultation-intro-title')}
+                    </h2>
+                    <p className="consultation-intro-text">{t('consultation-intro-p1')}</p>
+
+                    <div className="row g-4 mt-2">
+                        {/* Goals */}
+                        <div className="col-md-6">
+                            <div className="consultation-info-card h-100">
+                                <h3 className="consultation-info-card-title">
+                                    <FontAwesomeIcon icon={faCheckCircle} className="me-2 text-danger" />
+                                    {t('consultation-goals-title')}
+                                </h3>
+                                <ul className="consultation-goals-list">
+                                    <li>{t('consultation-goal1')}</li>
+                                    <li>{t('consultation-goal2')}</li>
+                                    <li>{t('consultation-goal3')}</li>
+                                    <li>{t('consultation-goal4')}</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        {/* Specialists + Schedule */}
+                        <div className="col-md-6 d-flex flex-column gap-4">
+                            <div className="consultation-info-card">
+                                <h3 className="consultation-info-card-title">
+                                    <FontAwesomeIcon icon={faUsers} className="me-2 text-danger" />
+                                    {t('consultation-specialists-title')}
+                                </h3>
+                                <div className="consultation-specialists">
+                                    <span className="consultation-badge">{t('consultation-specialist1')}</span>
+                                    <span className="consultation-badge">{t('consultation-specialist2')}</span>
+                                    <span className="consultation-badge">{t('consultation-specialist3')}</span>
+                                </div>
+                                <p className="consultation-free-note mt-3 mb-0">
+                                    <FontAwesomeIcon icon={faCheckCircle} className="me-1 text-success" />
+                                    {t('consultation-free')}
+                                </p>
+                            </div>
+
+                            <div className="consultation-info-card">
+                                <h3 className="consultation-info-card-title">
+                                    <FontAwesomeIcon icon={faCalendarAlt} className="me-2 text-danger" />
+                                    {t('consultation-schedule-title')}
+                                </h3>
+                                <table className="consultation-schedule-table">
+                                    <tbody>
+                                        <tr>
+                                            <td className="schedule-day">{t('consultation-schedule-day1')}</td>
+                                            <td className="schedule-time">{t('consultation-schedule-time')}</td>
+                                            <td>{t('consultation-schedule-topic1')}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="schedule-day">{t('consultation-schedule-day2')}</td>
+                                            <td className="schedule-time">{t('consultation-schedule-time')}</td>
+                                            <td>{t('consultation-schedule-topic2')}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="schedule-day">{t('consultation-schedule-day3')}</td>
+                                            <td className="schedule-time">{t('consultation-schedule-time')}</td>
+                                            <td>{t('consultation-schedule-topic3')}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Documents section */}
+            <div className="py-5">
                 <div className="container">
                     <h2 className="consultation-section-title mb-4">{t('consultation-documents')}</h2>
                     <div className="row g-4">
                         {documents.map((doc) => (
                             <div key={doc.id} className="col-md-4">
                                 <div className="consultation-doc-card h-100">
-                                    <div className="consultation-doc-preview">
+                                    <div className="consultation-doc-preview" onClick={() => setLightboxImg(doc.preview)}>
                                         <img
                                             src={doc.preview}
-                                            alt={`${t('consultation-documents')} ${doc.id}`}
+                                            alt={t(doc.titleKey)}
                                             className="consultation-doc-img"
-                                            onClick={() => setLightboxImg(doc.preview)}
                                         />
                                         <div className="consultation-doc-overlay">
                                             <FontAwesomeIcon icon={faFilePdf} size="2x" />
                                         </div>
                                     </div>
                                     <div className="consultation-doc-footer">
-                                        <a
-                                            href={doc.file}
-                                            download
-                                            className="btn btn-danger w-100"
-                                        >
+                                        <p className="consultation-doc-title">{t(doc.titleKey)}</p>
+                                        <a href={doc.file} download className="btn btn-danger w-100">
                                             <FontAwesomeIcon icon={faDownload} className="me-2" />
                                             {t('consultation-download')}
                                         </a>
@@ -137,7 +177,7 @@ function Consultation() {
             </div>
 
             {/* Activities section */}
-            <div className="py-5">
+            <div className="bg-body-tertiary py-5">
                 <div className="container">
                     <h2 className="consultation-section-title mb-4">{t('consultation-activities')}</h2>
                     <div className="row g-4">
@@ -146,15 +186,15 @@ function Consultation() {
                                 <div className="consultation-activity-card">
                                     <div className="consultation-activity-header">
                                         <span className="consultation-activity-date">{activity.date}</span>
-                                        <h3 className="consultation-activity-title">{activity.title}</h3>
+                                        <h3 className="consultation-activity-title">{t(activity.titleKey)}</h3>
                                     </div>
-                                    <p className="consultation-activity-desc">{activity.description}</p>
+                                    <p className="consultation-activity-desc">{t(activity.descKey)}</p>
                                     <div className="consultation-photo-grid">
                                         {activity.photos.map((photo, idx) => (
                                             <img
                                                 key={idx}
                                                 src={photo}
-                                                alt={`${activity.title} ${idx + 1}`}
+                                                alt={`${t(activity.titleKey)} ${idx + 1}`}
                                                 className="consultation-photo-thumb"
                                                 onClick={() => setLightboxImg(photo)}
                                             />

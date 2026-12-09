@@ -10,6 +10,88 @@
     color: #222;
 }
 
+/* Intro */
+.consultation-intro-text {
+    font-size: 1.05rem;
+    color: #444;
+    line-height: 1.75;
+    text-align: justify;
+    max-width: 900px;
+}
+
+/* Info cards (goals / specialists / schedule) */
+.consultation-info-card {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+}
+
+.consultation-info-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 1rem;
+}
+
+.consultation-goals-list {
+    padding-left: 1.25rem;
+    color: #444;
+    line-height: 2;
+}
+
+.consultation-specialists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.consultation-badge {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 2rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.consultation-free-note {
+    font-size: 0.9rem;
+    color: #198754;
+    font-weight: 500;
+}
+
+.consultation-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.consultation-schedule-table tr {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.consultation-schedule-table td {
+    padding: 0.5rem 0.4rem;
+    vertical-align: top;
+}
+
+.schedule-day {
+    font-weight: 600;
+    color: #dc3545;
+    white-space: nowrap;
+    padding-right: 0.75rem;
+    min-width: 90px;
+}
+
+.schedule-time {
+    white-space: nowrap;
+    padding-right: 0.75rem;
+    color: #666;
+}
+
 /* Documents */
 .consultation-doc-card {
     background: #fff;
@@ -30,14 +112,13 @@
     position: relative;
     cursor: pointer;
     overflow: hidden;
-    flex: 1;
 }
 
 .consultation-doc-img {
     width: 100%;
     display: block;
     object-fit: cover;
-    max-height: 320px;
+    max-height: 300px;
     transition: transform 0.3s ease;
 }
 
@@ -62,6 +143,18 @@
 
 .consultation-doc-footer {
     padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.consultation-doc-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    line-height: 1.4;
 }
 
 /* Activities */
@@ -166,5 +259,9 @@
 
     .consultation-activity-card {
         padding: 1.25rem;
+    }
+
+    .schedule-day {
+        min-width: 70px;
     }
 }
