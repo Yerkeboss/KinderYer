@@ -1,3 +1,7 @@
+.consultation-page {
+    overflow-x: hidden;
+}
+
 .consultation-page header {
     background-image: linear-gradient(rgba(5, 10, 35, 0.75), rgba(5, 10, 35, 0.75)), url(./act5_3.jpg);
     background-size: cover;
@@ -80,9 +84,9 @@
 .schedule-day {
     font-weight: 600;
     color: #dc3545;
-    white-space: nowrap;
     padding-right: 0.75rem;
-    min-width: 90px;
+    min-width: 80px;
+    word-break: break-word;
 }
 
 .schedule-time {
